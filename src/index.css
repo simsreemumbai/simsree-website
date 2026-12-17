@@ -192,3 +192,22 @@ body {
     mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
 }
+
+/* Google Translate (Marathi): hide its toolbar, tooltips and hover highlights so
+   the site keeps its own header; the language switch lives in the utility bar. */
+.goog-te-banner-frame,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight,
+font[style*='vertical-align'] {
+  background: none !important;
+  box-shadow: none !important;
+}

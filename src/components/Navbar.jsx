@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import LanguageSwitcher from './LanguageSwitcher';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ChevronUp, ArrowUpRight } from 'lucide-react';
 import { mainNav as fallbackMainNav, utilityLinks as fallbackUtilityLinks } from '../data/sitemap';
@@ -144,7 +145,9 @@ export default function Navbar() {
       {/* Utility bar — Figma "Navbar / 1 /": 48 tall on every screen. Desktop: Inter 14/150,
           24 gap, right-aligned, 14px arrows. Mobile: 12/150, 16 gap, scrolls sideways. */}
       <div className="bg-navy-900 text-white">
-        <div className="max-w-[1440px] mx-auto px-5 min-[1024px]:px-8 min-[1440px]:px-16 h-12 flex items-center lg:justify-end gap-4 lg:gap-6 overflow-x-auto [scrollbar-width:none]">
+        <div className="max-w-[1440px] mx-auto px-5 min-[1024px]:px-8 min-[1440px]:px-16 h-12 flex items-center gap-4 lg:gap-6">
+          {/* Links scroll sideways on small screens; the language switch stays pinned right. */}
+          <div className="flex-1 min-w-0 flex items-center lg:justify-end gap-4 lg:gap-6 overflow-x-auto [scrollbar-width:none]">
           {utilityLinks.map((l) => (
             <Link
               key={l.path}
@@ -155,6 +158,9 @@ export default function Navbar() {
               <ArrowUpRight size={14} strokeWidth={1.5} className="hidden lg:block" />
             </Link>
           ))}
+          </div>
+          <span className="w-px h-5 bg-white/30 shrink-0" aria-hidden="true" />
+          <LanguageSwitcher />
         </div>
       </div>
 
